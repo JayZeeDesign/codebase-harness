@@ -7,6 +7,17 @@ agent build and verify software with minimal human attention.
 
 ## Skills
 
+### [`setup-codebase-harness`](skills/setup-codebase-harness/SKILL.md) — the master skill
+
+The orchestrator. Sets up the whole harness for an unfamiliar repo so an agent can
+work it reliably: **legible** (map-not-manual docs + custom lints), **executable**
+(one-command dev stack), **verifiable** (e2e gate + verify-before-ship loop), plus
+commit hygiene and entropy control. Delegates to the three focused skills below.
+
+**Use it:** *"set up the harness for this repo"* / *"make this codebase agent-ready."*
+
+---
+
 ### [`dev-local-setup`](skills/dev-local-setup/SKILL.md)
 
 Scaffolds a one-command `dev-local` launcher for **any** codebase. An agent
@@ -38,8 +49,9 @@ regression sweep, then opens a PR with a reviewable video link. Never ships on r
 
 **Use it:** *"/pr"* / *"open a PR for this."* (Builds on `dev-local-setup` + `e2e-setup`.)
 
-The three compose: **stand it up** (`dev-local-setup`) → **gate it** (`e2e-setup`)
-→ **ship it** (`pr`).
+`setup-codebase-harness` orchestrates these into the three pillars — **legible**
+(docs map + custom lints) · **executable** (`dev-local-setup`) · **verifiable**
+(`e2e-setup` → gate, `pr` → ship) — plus commit hygiene and entropy control.
 
 ## Install
 
